@@ -9,8 +9,16 @@ from sqlalchemy.orm import declarative_base
 # Import settings first — triggers .env load
 from core.settings import settings
 
+# Enable SSL for Render PostgreSQL, but keep local connections unchanged
+connect_args = (
+    {"ssl": "require"}
+    if "render.com" in settings.DATABASE_URL
+    else {}
+)
+
 engine = create_async_engine(
     settings.DATABASE_URL,
+    connect_args=connect_args,
     pool_pre_ping=True,
     pool_size=10,
     max_overflow=20,
