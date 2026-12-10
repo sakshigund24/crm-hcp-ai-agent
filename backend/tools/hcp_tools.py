@@ -57,7 +57,7 @@ async def _call_groq(prompt: str, system: str = "") -> str:
                 "Content-Type": "application/json",
             },
             json={
-                "model": "llama-3.3-70b-versatile",  # FIX: was "gemma2-9b-it" (deprecated/removed from Groq)
+                "model":settings.GROQ_MODEL,  # FIX: was "gemma2-9b-it" (deprecated/removed from Groq)
                 "messages": messages,
                 "temperature": 0.2,
                 "max_tokens": 1024,

@@ -69,7 +69,7 @@ async def _call_groq_agent(prompt: str, system: str = "") -> str:
                 "Content-Type": "application/json",
             },
             json={
-                "model": "llama-3.3-70b-versatile",
+                "model": settings.GROQ_MODEL,
                 "messages": messages,
                 "temperature": 0.15,
                 "max_tokens": 512,
